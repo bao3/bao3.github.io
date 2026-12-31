@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YourVoiceIME Support / 技术支持</title>
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1c1c1e;
+      --muted: #5a5a60;
+      --card: #f5f5f7;
+      --border: #d8d8dc;
+      --accent: #0066cc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121214;
+        --fg: #f2f2f7;
+        --muted: #a1a1aa;
+        --card: #1c1c1f;
+        --border: #2e2e33;
+        --accent: #5aa9ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+    }
+    h1 {
+      font-size: 28px;
+      line-height: 1.25;
+      margin: 0 0 8px;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 28px 0 10px;
+    }
+    h3 {
+      font-size: 16px;
+      margin: 18px 0 6px;
+    }
+    p, li { margin: 8px 0; }
+    ul, ol { padding-left: 22px; }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 4px 0 0;
+    }
+    .note {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 18px 0;
+    }
+    .lang-en {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>YourVoiceIME 技术支持 / Support</h1>
+      <p class="meta">开发者 / Developer：Baoshan Wang · 联系邮箱 / Contact：<a href="mailto:bao3@me.com">bao3@me.com</a></p>
+      <p class="meta"><a href="privacy.html">隐私政策 / Privacy Policy</a></p>
+    </header>
+
+    <section aria-label="中文版本">
+      <h2>快速上手</h2>
+      <ol>
+        <li>打开 YourVoiceIME 主应用，按提示授予<strong>麦克风</strong>与<strong>语音识别</strong>权限。</li>
+        <li>前往 iOS <strong>设置 → 通用 → 键盘 → 键盘 → 添加新键盘</strong>，选择 <strong>YourVoiceIME</strong>。</li>
+        <li>在任意输入框中长按地球键切换至 YourVoiceIME 即可开始使用五笔、英文打字或语音听写。</li>
+      </ol>
+
+      <h2>关于「允许完全访问」</h2>
+      <div class="note">
+        <strong>隐私边界：</strong>纯五笔与英文打字<strong>无需</strong>开启完全访问。只有在键盘内使用需要访问麦克风、局域网/自建 WebSocket ASR 服务或读取主应用共享配置的功能时，iOS 系统才要求开启「允许完全访问」。YourVoiceIME 不会利用完全访问上传您的按键记录或任何个人数据。
+      </div>
+
+      <h2>默认离线识别 vs 可选自建 WebSocket ASR</h2>
+      <ul>
+        <li><strong>默认离线识别：</strong>无需部署服务器，直接调用系统 Apple Speech 框架在设备本地转写；在支持的设备上可开启 Foundation Models 本地文本润色。</li>
+        <li><strong>可选自建 WebSocket ASR：</strong>可在 App 设置中填写您自己的 WebSocket ASR 地址。音频直接发往您填写的地址，不经过开发者中转服务器。</li>
+      </ul>
+
+      <h2>常见问题</h2>
+      <h3>为什么键盘里点击语音没有反应或无法录音？</h3>
+      <p>请依次检查：① 主应用中是否已允许麦克风和语音识别权限；② 在「设置 → 通用 → 键盘 → 键盘 → YourVoiceIME」中是否已开启「允许完全访问」；③ 若使用自建服务，请确认局域网权限已开启且地址可达。</p>
+
+      <h3>离线识别准确度如何提升？</h3>
+      <p>可以在 App 内的「个人词典」中添加常见专词纠错映射（例如易误识别的词汇），并在听写设置中启用自定义离线语音模型以提升召回率。</p>
+
+      <h3>如何删除本地词典或重置设置？</h3>
+      <p>可在 App 内「个人词典」中删除或清空词条；卸载 YourVoiceIME 会一并清除设备上的全部本地数据。</p>
+
+      <h2>联系与反馈</h2>
+      <p>遇到问题、崩溃或有功能建议，请发邮件至 <a href="mailto:bao3@me.com">bao3@me.com</a>，附上 iOS 版本与简要复现步骤即可。</p>
+    </section>
+
+    <section class="lang-en" lang="en" aria-label="English version">
+      <h2>Support (English)</h2>
+
+      <h2>Quick Start</h2>
+      <ol>
+        <li>Open the YourVoiceIME app and grant <strong>Microphone</strong> and <strong>Speech Recognition</strong> permissions when prompted.</li>
+        <li>Go to iOS <strong>Settings → General → Keyboard → Keyboards → Add New Keyboard</strong> and select <strong>YourVoiceIME</strong>.</li>
+        <li>In any text field, switch to YourVoiceIME using the globe key to start Wubi, English typing, or voice dictation.</li>
+      </ol>
+
+      <h2>About Full Access</h2>
+      <div class="note">
+        <strong>Privacy boundary:</strong> Wubi and English typing do <strong>not</strong> require Full Access. iOS only requires Full Access when the keyboard extension needs the microphone, a local-network/self-hosted WebSocket ASR connection, or shared preferences from the host app. YourVoiceIME does not upload keystrokes or personal data.
+      </div>
+
+      <h2>On-Device Recognition vs. Optional Self-Hosted WebSocket ASR</h2>
+      <ul>
+        <li><strong>Default on-device recognition:</strong> Works without any server using Apple's Speech framework, with optional on-device Foundation Models polish on supported devices.</li>
+        <li><strong>Optional self-hosted WebSocket ASR:</strong> Enter your own WebSocket ASR URL in app settings. Audio connects directly to that endpoint with no developer relay server.</li>
+      </ul>
+
+      <h2>FAQ</h2>
+      <h3>Voice dictation does not start from the keyboard.</h3>
+      <p>Check that Microphone and Speech Recognition are allowed for YourVoiceIME, Full Access is enabled under Settings → General → Keyboard → Keyboards → YourVoiceIME, and (if using a self-hosted server) Local Network access is allowed and the endpoint is reachable.</p>
+
+      <h3>How can I improve recognition for custom terms?</h3>
+      <p>Add wrong-to-right mappings in Personal Dictionary inside the app, and enable the custom offline language model in Dictation Settings.</p>
+
+      <h3>How do I remove stored data?</h3>
+      <p>Edit or clear entries in Personal Dictionary inside the app, or uninstall YourVoiceIME to remove all local data and settings.</p>
+
+      <h2>Contact</h2>
+      <p>For questions, bug reports, or feedback, email <a href="mailto:bao3@me.com">bao3@me.com</a> with your iOS version and steps to reproduce.</p>
+    </section>
+
+    <footer>
+      YourVoiceIME · Baoshan Wang · <a href="mailto:bao3@me.com">bao3@me.com</a> · <a href="privacy.html">隐私政策 / Privacy Policy</a>
+    </footer>
+  </main>
+</body>
+</html>

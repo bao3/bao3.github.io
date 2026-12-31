@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YourVoiceIME Privacy Policy / 隐私政策</title>
+  <meta name="color-scheme" content="light dark">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1c1c1e;
+      --muted: #5a5a60;
+      --card: #f5f5f7;
+      --border: #d8d8dc;
+      --accent: #0066cc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121214;
+        --fg: #f2f2f7;
+        --muted: #a1a1aa;
+        --card: #1c1c1f;
+        --border: #2e2e33;
+        --accent: #5aa9ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+    }
+    h1 {
+      font-size: 28px;
+      line-height: 1.25;
+      margin: 0 0 8px;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 28px 0 10px;
+    }
+    p, li { margin: 8px 0; }
+    ul { padding-left: 22px; }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 4px 0 0;
+    }
+    .summary {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 18px 0 24px;
+    }
+    .lang-en {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92em;
+      background: var(--card);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>YourVoiceIME 隐私政策 / Privacy Policy</h1>
+      <p class="meta">应用标识 / Bundle ID：<code>org.bao3.yourvoiceime</code> · 开发者 / Developer：Baoshan Wang</p>
+      <p class="meta">更新日期 / Last Updated：2026-12-31 · <a href="support.html">技术支持 / Support</a></p>
+    </header>
+
+    <section aria-label="中文版本">
+      <div class="summary">
+        <strong>核心说明：</strong>YourVoiceIME 不收集任何个人数据，不包含广告，不进行跨应用追踪，也不接入任何第三方统计或分析 SDK。
+      </div>
+
+      <h2>1. 数据收集与追踪</h2>
+      <p>开发者不会收集、出售、出租或上传您的姓名、邮箱、设备标识、位置、通讯录、按键记录、剪贴板内容或语音音频。</p>
+      <ul>
+        <li>无广告框架</li>
+        <li>无跨应用追踪（<code>NSPrivacyTracking = false</code>）</li>
+        <li>无第三方统计、崩溃上报或分析 SDK</li>
+      </ul>
+
+      <h2>2. 语音识别与文本润色</h2>
+      <p>语音听写默认在设备本地完成：</p>
+      <ul>
+        <li>默认使用系统 Apple Speech 框架在本地进行语音转文字。</li>
+        <li>如设备支持且您主动开启文本润色，可选用系统内置 Foundation Models 在本机完成润色，不向开发者发送任何内容。</li>
+      </ul>
+
+      <h2>3. 权限使用范围</h2>
+      <ul>
+        <li><strong>麦克风（Microphone）：</strong>仅在您主动点击或按住进行语音听写时开启录音，空闲或普通键盘打字时不会访问麦克风。</li>
+        <li><strong>语音识别（Speech Recognition）：</strong>仅在您主动发起语音听写时调用，用于将当次语音转换为文字。</li>
+        <li><strong>本地网络（Local Network）：</strong>仅在您主动配置了局域网自建 ASR 服务时用于直连该地址。</li>
+      </ul>
+
+      <h2>4. 可选自建 WebSocket ASR 服务</h2>
+      <p>如果您选择连接自建的 WebSocket 语音识别服务，音频数据仅会直接发送到您在 App 设置中自行填写的服务地址，不经过任何由开发者运营的中转服务器。该服务的数据处理方式取决于您所选服务的部署与配置；若未填写或关闭该选项，音频不会离开您的设备。</p>
+
+      <h2>5. 本地存储与数据删除</h2>
+      <p>您的个人词典、输入偏好与相关设置仅保存在本机 iOS 的 App Group 容器中，用于主应用与键盘扩展之间共享。</p>
+      <ul>
+        <li>在 App 内「个人词典」中可随时修改或清空词条。</li>
+        <li>卸载 YourVoiceIME 即可从设备中移除全部本地数据与设置。</li>
+      </ul>
+
+      <h2>6. 联系方式</h2>
+      <p>如对本隐私政策有任何疑问，请发邮件至 <a href="mailto:bao3@me.com">bao3@me.com</a>。</p>
+    </section>
+
+    <section class="lang-en" lang="en" aria-label="English version">
+      <h2>Privacy Policy (English)</h2>
+      <div class="summary">
+        <strong>Summary:</strong> YourVoiceIME collects no personal data, displays no ads, does not track you across apps or websites, and includes no third-party analytics SDKs.
+      </div>
+
+      <h2>1. Data Collection &amp; Tracking</h2>
+      <p>The developer does not collect, sell, share, or upload your name, email address, device identifiers, location, contacts, keystrokes, clipboard content, or voice recordings.</p>
+      <ul>
+        <li>No advertising frameworks</li>
+        <li>No cross-app tracking (<code>NSPrivacyTracking = false</code>)</li>
+        <li>No third-party analytics, telemetry, or crash-reporting SDKs</li>
+      </ul>
+
+      <h2>2. Speech Recognition &amp; On-Device Polish</h2>
+      <p>By default, voice dictation runs on your device using Apple's Speech framework. If your device supports Apple Foundation Models and you enable optional text polish, refinement is performed on-device without sending text to the developer.</p>
+
+      <h2>3. Permissions</h2>
+      <ul>
+        <li><strong>Microphone:</strong> Used only while you actively start voice dictation. It is never accessed while typing normally or when idle.</li>
+        <li><strong>Speech Recognition:</strong> Used only to transcribe audio during an active dictation session.</li>
+        <li><strong>Local Network:</strong> Used only when you configure a self-hosted ASR server on your local network.</li>
+      </ul>
+
+      <h2>4. Optional Self-Hosted WebSocket ASR</h2>
+      <p>If you choose to configure a self-hosted WebSocket ASR endpoint, audio streams directly to the address you enter in settings. No developer-operated relay server sits in between. Data handling on that endpoint is governed solely by your own server configuration. If left unconfigured or disabled, audio stays on-device.</p>
+
+      <h2>5. Local Storage &amp; Deletion</h2>
+      <p>Your personal dictionary and preferences are stored solely in the on-device App Group container so the host app and keyboard extension can share them. You can edit or clear dictionary entries inside the app at any time, and uninstalling YourVoiceIME removes all local app data from the device.</p>
+
+      <h2>6. Contact</h2>
+      <p>Questions about this policy can be sent to <a href="mailto:bao3@me.com">bao3@me.com</a>.</p>
+    </section>
+
+    <footer>
+      YourVoiceIME · Baoshan Wang · <a href="mailto:bao3@me.com">bao3@me.com</a> · <a href="support.html">技术支持 / Support</a>
+    </footer>
+  </main>
+</body>
+</html>
